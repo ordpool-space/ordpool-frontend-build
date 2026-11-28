@@ -4,6 +4,6 @@
     window.__env.ITEMS_PER_PAGE = ${__ITEMS_PER_PAGE__};
     window.__env.BASE_MODULE = '${__BASE_MODULE__}';
     window.__env.ACCELERATOR_BUTTON = ${__ACCELERATOR_BUTTON__};
-    window.__env.GIT_COMMIT_HASH = 'a9c5411';
+    window.__env.GIT_COMMIT_HASH = '7dc22c9';
     window.__env.PACKAGE_JSON_VERSION = '3.4-dev';
   }(this));

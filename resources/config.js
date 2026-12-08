@@ -4,6 +4,6 @@
     window.__env.ITEMS_PER_PAGE = 25;
     window.__env.BASE_MODULE = 'ordpool';
     window.__env.ACCELERATOR_BUTTON = false;
-    window.__env.GIT_COMMIT_HASH = '95ad673';
+    window.__env.GIT_COMMIT_HASH = '30f3575';
     window.__env.PACKAGE_JSON_VERSION = '3.4-dev';
   }((typeof global !== 'undefined') ? global : this));

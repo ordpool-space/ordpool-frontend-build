@@ -5,6 +5,6 @@
     window.__env.BASE_MODULE = 'ordpool';
     window.__env.ACCELERATOR_BUTTON = false;
     window.__env.ORDPOOL_ADDRESS_PAGING = true;
-    window.__env.GIT_COMMIT_HASH = '2d5d62d';
+    window.__env.GIT_COMMIT_HASH = 'd79a898';
     window.__env.PACKAGE_JSON_VERSION = '3.4-dev';
   }((typeof global !== 'undefined') ? global : this));

@@ -1332,9 +1332,6 @@ SOFTWARE.
 ngx-highlightjs
 MIT
 
-ngx-infinite-scroll
-MIT
-
 nipplejs
 MIT
 

@@ -1,0 +1,100 @@
+# Cloudflare Pages _redirects — source of truth for ordpool.space (v2).
+# Wired into the build via angular.json (assets) and shipped in dist/.
+#
+# /content/ + /preview/ MUST stay relative on the SPA (inscription protocol
+# constraint — recursive inscriptions reference each other via same-origin
+# paths). The edge sends them to our v2 backend's SSR handler.
+/content/* https://api.ordpool.space/content/:splat 301
+/preview/* https://api.ordpool.space/preview/:splat 301
+/stamp-content/* https://api.ordpool.space/stamp-content/:splat 301
+/atomical-content/* https://api.ordpool.space/atomical-content/:splat 301
+
+# mempool.space-shape /api/* URLs. ordpool is a mempool fork; users
+# follow mempool's docs and expect those examples to work against
+# ordpool.space too. The v2 SPA itself uses absolute apiBaseUrl
+# 'https://api.ordpool.space', so this 301 only fires for external
+# API consumers (curl, scripts, the upstream docs and FAQ).
+# WebSocket (/api/v1/ws) intentionally not listed — 301 doesn't carry
+# Upgrade headers; WS clients should connect to wss://api.ordpool.space.
+/api/v1/* https://api.ordpool.space/api/v1/:splat 301
+/api/* https://api.ordpool.space/api/:splat 301
+
+# Recursion endpoints, sent to ord.ordpool.space (our ord instance).
+# cat21-ord runs with --index-cat21 and only indexes cats, so it can't
+# answer non-cat recursive lookups; ordinals.com answers browser
+# recursion with a 403 challenge. /r/* is the modern form; the four below are the
+# backwards-compat plain-text endpoints (see
+# docs.ordinals.com/inscriptions/recursion.html). NOT /block* — that
+# would collide with the SPA's /block/<height> route.
+/r/* https://ord.ordpool.space/r/:splat 301
+/blockheight https://ord.ordpool.space/blockheight 301
+/blockhash https://ord.ordpool.space/blockhash 301
+/blockhash/* https://ord.ordpool.space/blockhash/:splat 301
+/blocktime https://ord.ordpool.space/blocktime 301
+
+# The pages of the app. 404.html at the top level answers everything that is no
+# file, so a missing script is a 404 and never the start page under the name of
+# the script. Each first path segment of the Angular routes therefore needs its
+# two lines here: the segment alone, and everything below it. A route without
+# them is a 404 when it is opened directly; src/app/redirects.ordpool.spec.ts
+# compares this list with the routes.
+/about / 200
+/acceleration / 200
+/address / 200
+/api / 200
+/block / 200
+/block-layout / 200
+/blocks / 200
+/cat21-mint / 200
+/clock / 200
+/dev / 200
+/docs / 200
+/graphs / 200
+/inscribe / 200
+/lightning / 200
+/mempool-block / 200
+/mining / 200
+/open-timestamps / 200
+/ordpool-stats / 200
+/preview / 200
+/privacy-policy / 200
+/pushtx / 200
+/rbf / 200
+/scripthash / 200
+/status / 200
+/terms-of-service / 200
+/tools / 200
+/trademark-policy / 200
+/tx / 200
+/txs / 200
+/view / 200
+/widget / 200
+/about/* / 200
+/acceleration/* / 200
+/address/* / 200
+/block/* / 200
+/block-layout/* / 200
+/blocks/* / 200
+/cat21-mint/* / 200
+/clock/* / 200
+/dev/* / 200
+/docs/* / 200
+/graphs/* / 200
+/inscribe/* / 200
+/lightning/* / 200
+/mempool-block/* / 200
+/mining/* / 200
+/open-timestamps/* / 200
+/ordpool-stats/* / 200
+/privacy-policy/* / 200
+/pushtx/* / 200
+/rbf/* / 200
+/scripthash/* / 200
+/status/* / 200
+/terms-of-service/* / 200
+/tools/* / 200
+/trademark-policy/* / 200
+/tx/* / 200
+/txs/* / 200
+/view/* / 200
+/widget/* / 200
